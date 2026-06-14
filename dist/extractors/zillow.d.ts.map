@@ -1,0 +1,1 @@
+{"version":3,"file":"zillow.d.ts","sourceRoot":"","sources":["../../src/extractors/zillow.ts"],"names":[],"mappings":"AAAA;;;GAGG;AAEH,OAAO,KAAK,EAAQ,cAAc,EAAE,MAAM,YAAY,CAAC;AAGvD,OAAO,KAAK,EAAY,KAAK,EAAE,gBAAgB,EAAkC,MAAM,mBAAmB,CAAC;AAoxB3G;;GAEG;AACH,wBAAsB,iBAAiB,CACrC,OAAO,EAAE,cAAc,EACvB,KAAK,EAAE,KAAK,EACZ,aAAa,CAAC,EAAE,MAAM,GACrB,OAAO,CAAC,gBAAgB,CAAC,CA0jB3B"}

@@ -1,0 +1,61 @@
+{
+  "name": "real-estate-data-api-actor",
+  "version": "1.0.0",
+  "description": "Self-healing real estate data extraction from Zillow, Redfin, and MLS sources. No API restrictions, no rate limits.",
+  "author": "Jason Pellerin AI Solutionist <jason@jasonpellerin.com>",
+  "homepage": "https://jasonpellerinfreelance.com",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "./node_modules/.bin/tsc",
+    "start": "node dist/main.js",
+    "dev": "tsx watch src/main.ts",
+    "test": "vitest",
+    "lint": "eslint src/",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "apify": "^3.1.0",
+    "cheerio": "^1.2.0",
+    "crawlee": "^3.5.0",
+    "fuse.js": "^7.0.0",
+    "playwright": "^1.40.0",
+    "playwright-extra": "^4.3.0",
+    "puppeteer-extra-plugin-stealth": "^2.11.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "apify-cli": "^1.2.1",
+    "eslint": "^8.56.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0"
+  },
+  "keywords": [
+    "apify",
+    "actor",
+    "real-estate",
+    "zillow",
+    "redfin",
+    "mls",
+    "property-data",
+    "zestimate",
+    "rental-estimate",
+    "real-estate-api",
+    "property-valuation",
+    "self-healing",
+    "web-scraping",
+    "zillow-alternative"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jason-pellerin/real-estate-data-api.git"
+  }
+}

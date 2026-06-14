@@ -1,0 +1,232 @@
+{
+  "title": "Real Estate Data API - Batteries Included Property Search",
+  "description": "BLAZING FAST extraction with BUILT-IN anti-bot bypass! No API keys needed - just enter your search and get 50 properties in 39 seconds. Zillow Zestimates, Redfin data, and more.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchType": {
+      "title": "Search Type",
+      "description": "How to find properties. Use 'location' for city/ZIP searches, 'zpid' for specific Zillow IDs, 'url' for direct links, or 'address' for street lookup.",
+      "type": "string",
+      "enum": ["location", "url", "zpid", "address"],
+      "enumTitles": [
+        "Location Search (ZIP, City, County)",
+        "Direct URL (Zillow/Redfin listing page)",
+        "Zillow Property ID (ZPID)",
+        "Street Address Lookup"
+      ],
+      "default": "location",
+      "editor": "select",
+      "sectionCaption": "Search Configuration"
+    },
+    "location": {
+      "title": "Location",
+      "description": "City and state, ZIP code, or county. Examples: 'Denver, CO', '80202', 'Los Angeles County'",
+      "type": "string",
+      "editor": "textfield",
+      "prefill": "Denver, CO",
+      "pattern": "^[a-zA-Z0-9\\s,.-]+$"
+    },
+    "urls": {
+      "title": "Property URLs",
+      "description": "Direct Zillow or Redfin property URLs. One per line. Example: https://www.zillow.com/homedetails/13385952_zpid/",
+      "type": "array",
+      "items": { "type": "string" },
+      "editor": "stringList"
+    },
+    "zpids": {
+      "title": "Zillow Property IDs (ZPIDs)",
+      "description": "Numeric Zillow IDs found in URLs. Example: 13385952 from '.../13385952_zpid/'",
+      "type": "array",
+      "items": { "type": "string" },
+      "editor": "stringList"
+    },
+    "address": {
+      "title": "Street Address",
+      "description": "Full street address for single property lookup. Example: '1624 Market St, Denver, CO 80202'",
+      "type": "string",
+      "editor": "textfield"
+    },
+    "sources": {
+      "title": "Data Sources",
+      "description": "Which platforms to extract from. Zillow has Zestimates, Redfin has Redfin Estimates.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["zillow", "redfin"]
+      },
+      "default": ["zillow"],
+      "editor": "select",
+      "uniqueItems": true,
+      "sectionCaption": "Data Sources & Filters"
+    },
+    "listingStatus": {
+      "title": "Listing Status",
+      "description": "Filter by property status",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["for_sale", "pending", "sold", "for_rent", "off_market"]
+      },
+      "default": ["for_sale"],
+      "editor": "select",
+      "uniqueItems": true
+    },
+    "propertyTypes": {
+      "title": "Property Types",
+      "description": "Filter by property type. Leave empty for all types.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["single_family", "condo", "townhouse", "multi_family", "land", "manufactured", "apartment"]
+      },
+      "default": ["single_family", "condo", "townhouse"],
+      "editor": "select",
+      "uniqueItems": true
+    },
+    "priceMin": {
+      "title": "Minimum Price ($)",
+      "description": "Only properties listed at or above this price. Example: 300000",
+      "type": "integer",
+      "minimum": 0,
+      "editor": "number",
+      "sectionCaption": "Price & Size Filters"
+    },
+    "priceMax": {
+      "title": "Maximum Price ($)",
+      "description": "Only properties listed at or below this price. Example: 800000",
+      "type": "integer",
+      "minimum": 0,
+      "editor": "number"
+    },
+    "bedsMin": {
+      "title": "Minimum Bedrooms",
+      "description": "Filter for properties with at least this many bedrooms",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "editor": "number"
+    },
+    "bedsMax": {
+      "title": "Maximum Bedrooms",
+      "description": "Filter for properties with at most this many bedrooms",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "editor": "number"
+    },
+    "bathsMin": {
+      "title": "Minimum Bathrooms",
+      "description": "Filter for properties with at least this many bathrooms",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "editor": "number"
+    },
+    "sqftMin": {
+      "title": "Minimum Square Feet",
+      "description": "Filter for properties with at least this much living space",
+      "type": "integer",
+      "minimum": 0,
+      "editor": "number"
+    },
+    "sqftMax": {
+      "title": "Maximum Square Feet",
+      "description": "Filter for properties with at most this much living space",
+      "type": "integer",
+      "minimum": 0,
+      "editor": "number"
+    },
+    "maxResults": {
+      "title": "Maximum Results",
+      "description": "Max properties to extract. Recommended: 50-100 for speed, up to 500 for comprehensive searches.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 500,
+      "default": 50,
+      "editor": "number",
+      "sectionCaption": "Output Options"
+    },
+    "includeValuations": {
+      "title": "Include Valuations (Zestimate)",
+      "description": "Get Zestimate, Rent Zestimate, and Redfin Estimate data. Adds ~1s per property.",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "includePhotos": {
+      "title": "Include Photo URLs",
+      "description": "Get URLs to property photos",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "includeHistory": {
+      "title": "Include Price History",
+      "description": "Get historical listing prices and events",
+      "type": "boolean",
+      "default": false,
+      "editor": "checkbox"
+    },
+    "aggregateResults": {
+      "title": "Merge Multi-Source Data",
+      "description": "When using multiple sources, merge duplicate properties into single records",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "scraperApiKey": {
+      "title": "Your ScraperAPI Key (Optional)",
+      "description": "OPTIONAL: Built-in premium key included! Only provide your own key if you want to use your own ScraperAPI quota instead of the included one.",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true,
+      "sectionCaption": "Advanced: Use Your Own API Key (Optional)"
+    },
+    "twoCaptchaKey": {
+      "title": "2Captcha API Key (Backup)",
+      "description": "Fallback CAPTCHA solver if ScraperAPI not used. Get key: 2captcha.com",
+      "type": "string",
+      "editor": "textfield",
+      "isSecret": true
+    },
+    "stealthLevel": {
+      "title": "Stealth Level",
+      "description": "Higher = slower but more reliable. Use 'paranoid' for large batches.",
+      "type": "string",
+      "enum": ["standard", "careful", "paranoid"],
+      "enumTitles": [
+        "Standard (fast, may hit rate limits)",
+        "Careful (balanced - recommended)",
+        "Paranoid (slowest, maximum stealth)"
+      ],
+      "default": "careful",
+      "editor": "select",
+      "sectionCaption": "Advanced Settings"
+    },
+    "selfHealingEnabled": {
+      "title": "Self-Healing Mode",
+      "description": "AI automatically fixes selectors when website structure changes",
+      "type": "boolean",
+      "default": true,
+      "editor": "checkbox"
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "description": "Fallback proxy settings. Only used if ScraperAPI key not provided. RESIDENTIAL required for Zillow.",
+      "type": "object",
+      "editor": "proxy",
+      "prefill": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": ["RESIDENTIAL"]
+      }
+    },
+    "webhookUrl": {
+      "title": "Results Webhook URL",
+      "description": "POST extracted properties to this URL when complete. Useful for n8n/Zapier integrations.",
+      "type": "string",
+      "editor": "textfield"
+    }
+  },
+  "required": ["searchType"]
+}

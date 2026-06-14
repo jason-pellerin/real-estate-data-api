@@ -1,0 +1,144 @@
+{
+  "actorSpecification": 1,
+  "name": "real-estate-data-api",
+  "title": "Real Estate Data API - Zillow & Redfin Property Data (Batteries Included)",
+  "description": "BLAZING FAST Zillow API alternative with BUILT-IN anti-bot bypass - no API keys needed! Extract 50 properties in 39 seconds. Cheerio-powered extraction delivers Zestimates, rental estimates, and market data from Zillow & Redfin. AI-powered self-healing adapts when sites change. Perfect for real estate investors, PropTech developers, and AI agents.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "dockerfile": "./Dockerfile",
+  "input": "./input_schema.json",
+  "pricingInfo": {
+    "pricingModel": "PAY_PER_RESULT",
+    "pricePerResult": 0.05,
+    "minimumPrice": 0.01
+  },
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Property Data",
+      "views": {
+        "overview": {
+          "title": "Properties Overview",
+          "transformation": {
+            "fields": ["formattedAddress", "listPrice", "beds", "baths", "sqft", "zestimate", "sources", "status"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "formattedAddress": {
+                "label": "Address",
+                "format": "text"
+              },
+              "listPrice": {
+                "label": "List Price ($)",
+                "format": "number"
+              },
+              "beds": {
+                "label": "Beds",
+                "format": "number"
+              },
+              "baths": {
+                "label": "Baths",
+                "format": "number"
+              },
+              "sqft": {
+                "label": "Sq Ft",
+                "format": "number"
+              },
+              "zestimate": {
+                "label": "Zestimate ($)",
+                "format": "number"
+              },
+              "sources": {
+                "label": "Sources",
+                "format": "text"
+              },
+              "status": {
+                "label": "Status",
+                "format": "text"
+              }
+            }
+          }
+        },
+        "detailed": {
+          "title": "Full Property Details",
+          "transformation": {
+            "fields": ["zpid", "formattedAddress", "listPrice", "beds", "baths", "sqft", "lotSize", "yearBuilt", "propertyType", "zestimate", "rentZestimate", "pricePerSqft", "walkScore", "transitScore"]
+          },
+          "display": {
+            "component": "table"
+          }
+        }
+      }
+    }
+  },
+  "meta": {
+    "author": "AI Solutionist (Jason Pellerin)",
+    "homepage": "https://jasonpellerinfreelance.com",
+    "support": "jason@jasonpellerin.com",
+    "seoTitle": "Real Estate Data API - Zillow & Redfin Alternative | Property Scraper with Zestimate",
+    "seoDescription": "Best Zillow API alternative. Extract property data, Zestimates, rental estimates from Zillow, Redfin, MLS without restrictions. Self-healing AI scraper with PerimeterX bypass. JSON output, webhook support, n8n integration.",
+    "categories": ["MARKETING", "DATA", "DEVELOPER_TOOLS", "ECOMMERCE"],
+    "tags": [
+      "zillow-api",
+      "zillow-alternative",
+      "real-estate-api",
+      "property-data",
+      "zestimate",
+      "redfin-api",
+      "mls-data",
+      "property-valuation",
+      "rental-estimate",
+      "real-estate-scraper",
+      "property-listings",
+      "investment-analysis",
+      "market-data",
+      "self-healing",
+      "ai-scraper",
+      "proptech",
+      "zpid-lookup",
+      "home-price-api",
+      "comparable-sales",
+      "property-search"
+    ],
+    "pictureUrl": "https://raw.githubusercontent.com/ai-solutionist/real-estate-data-api-actor/main/screenshot.png",
+    "exampleRunInput": {
+      "searchType": "location",
+      "location": "Denver, CO",
+      "sources": ["zillow"],
+      "maxResults": 10
+    }
+  },
+  "useCases": [
+    {
+      "title": "Real Estate Investment Analysis",
+      "description": "Find undervalued properties by comparing Zestimates with list prices. Extract bulk listings matching investment criteria."
+    },
+    {
+      "title": "PropTech Data Pipeline",
+      "description": "Feed AI/ML models with structured property data. Build valuation models, market intelligence dashboards, and automated alerts."
+    },
+    {
+      "title": "Competitive Market Analysis (CMA)",
+      "description": "Automate comparable sales data collection for real estate agents and appraisers."
+    },
+    {
+      "title": "AI Agent Property Lookup",
+      "description": "Perfect for AI agents needing structured property data. Clean JSON output with consistent schema."
+    }
+  ],
+  "openapi": {
+    "operationId": "extractRealEstateData",
+    "summary": "Extract property listings from Zillow and Redfin - batteries included, no API keys needed!",
+    "parameters": {
+      "searchType": "How to search: location, zpid, url, or address",
+      "location": "ZIP code, city, or county name",
+      "maxResults": "Maximum properties to return (1-500, $0.05 each)"
+    },
+    "responses": {
+      "200": {
+        "description": "Array of Property objects with address, price, beds, baths, sqft, zestimate, etc."
+      }
+    }
+  }
+}

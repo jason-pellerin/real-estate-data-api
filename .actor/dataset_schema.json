@@ -1,0 +1,153 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "zpid": {
+      "type": "string",
+      "description": "Zillow Property ID (unique identifier)"
+    },
+    "formattedAddress": {
+      "type": "string",
+      "description": "Full formatted property address"
+    },
+    "streetAddress": {
+      "type": "string",
+      "description": "Street address only"
+    },
+    "city": {
+      "type": "string",
+      "description": "City name"
+    },
+    "state": {
+      "type": "string",
+      "description": "State abbreviation"
+    },
+    "zipcode": {
+      "type": "string",
+      "description": "ZIP code"
+    },
+    "listPrice": {
+      "type": "number",
+      "description": "Current listing price in USD"
+    },
+    "zestimate": {
+      "type": "number",
+      "description": "Zillow's estimated market value"
+    },
+    "rentZestimate": {
+      "type": "number",
+      "description": "Zillow's estimated monthly rent value"
+    },
+    "beds": {
+      "type": "integer",
+      "description": "Number of bedrooms"
+    },
+    "baths": {
+      "type": "number",
+      "description": "Number of bathrooms"
+    },
+    "sqft": {
+      "type": "integer",
+      "description": "Living area in square feet"
+    },
+    "lotSize": {
+      "type": "integer",
+      "description": "Lot size in square feet"
+    },
+    "yearBuilt": {
+      "type": "integer",
+      "description": "Year the property was built"
+    },
+    "propertyType": {
+      "type": "string",
+      "description": "Property type (Single Family, Condo, etc.)"
+    },
+    "status": {
+      "type": "string",
+      "description": "Listing status (For Sale, Pending, etc.)"
+    },
+    "pricePerSqft": {
+      "type": "number",
+      "description": "Price per square foot in USD"
+    },
+    "daysOnMarket": {
+      "type": "integer",
+      "description": "Number of days property has been listed"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Property latitude coordinate"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Property longitude coordinate"
+    },
+    "walkScore": {
+      "type": "integer",
+      "description": "Walk Score (0-100)"
+    },
+    "transitScore": {
+      "type": "integer",
+      "description": "Transit Score (0-100)"
+    },
+    "bikeScore": {
+      "type": "integer",
+      "description": "Bike Score (0-100)"
+    },
+    "photos": {
+      "type": "array",
+      "description": "Array of property photo URLs"
+    },
+    "sources": {
+      "type": "array",
+      "description": "Data sources (zillow, redfin, etc.)"
+    },
+    "url": {
+      "type": "string",
+      "description": "Property listing URL"
+    },
+    "extractedAt": {
+      "type": "string",
+      "description": "ISO timestamp when data was extracted"
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Properties Overview",
+      "description": "Quick view of property listings with key metrics",
+      "transformation": {
+        "fields": ["formattedAddress", "listPrice", "beds", "baths", "sqft", "zestimate", "status"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "formattedAddress": { "label": "Address", "format": "text" },
+          "listPrice": { "label": "List Price", "format": "number" },
+          "beds": { "label": "Beds", "format": "number" },
+          "baths": { "label": "Baths", "format": "number" },
+          "sqft": { "label": "Sq Ft", "format": "number" },
+          "zestimate": { "label": "Zestimate", "format": "number" },
+          "status": { "label": "Status", "format": "text" }
+        }
+      }
+    },
+    "investment": {
+      "title": "Investment Analysis",
+      "description": "Key metrics for real estate investors",
+      "transformation": {
+        "fields": ["formattedAddress", "listPrice", "zestimate", "rentZestimate", "pricePerSqft", "daysOnMarket", "yearBuilt"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "formattedAddress": { "label": "Address", "format": "text" },
+          "listPrice": { "label": "List Price", "format": "number" },
+          "zestimate": { "label": "Zestimate", "format": "number" },
+          "rentZestimate": { "label": "Rent Estimate", "format": "number" },
+          "pricePerSqft": { "label": "$/SqFt", "format": "number" },
+          "daysOnMarket": { "label": "DOM", "format": "number" },
+          "yearBuilt": { "label": "Built", "format": "number" }
+        }
+      }
+    }
+  }
+}
